@@ -1,0 +1,14 @@
+@model HotelApp.Models.Client
+
+<h2>Supprimer le Client</h2>
+
+<p><strong>Nom :</strong> @Model.Nom</p>
+<p><strong>Prénom :</strong> @Model.Prenom</p>
+<p><strong>Email :</strong> @Model.Email</p>
+<p><strong>Téléphone :</strong> @Model.Telephone</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmer</button>
+    <a href="/Clients" class="btn btn-secondary">Annuler</a>
+</form>

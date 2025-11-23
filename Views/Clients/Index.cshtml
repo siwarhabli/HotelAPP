@@ -1,0 +1,41 @@
+@model IEnumerable<HotelApp.Models.Client>
+
+    <h2 class="mb-4">Liste des Clients</h2>
+
+    <a class="btn btn-success mb-3" href="/Clients/Create">
+        <i class="bi bi-plus-circle"></i> Ajouter un client
+    </a>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Nom</td>
+                <td>@c.Prenom</td>
+                <td>@c.Email</td>
+                <td>@c.Telephone</td>
+                <td class="text-center">
+                    <a class="btn btn-info btn-sm me-1" href="/Clients/Details/@c.Id" title="Détails">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <a class="btn btn-warning btn-sm me-1" href="/Clients/Edit/@c.Id" title="Modifier">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                    <a class="btn btn-danger btn-sm" href="/Clients/Delete/@c.Id" title="Supprimer">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>

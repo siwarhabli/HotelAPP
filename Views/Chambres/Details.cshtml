@@ -1,0 +1,42 @@
+@model HotelApp.Models.Chambre
+
+@{
+    ViewData["Title"] = "Détails chambre";
+}
+
+<h2 class="text-center mt-4 mb-4">Détails de la chambre</h2>
+
+<div class="card shadow-lg p-4 mx-auto" style="max-width: 500px; border-radius: 15px; background: linear-gradient(145deg, #ffffff, #e9f0ff);">
+    <div class="text-center mb-3">
+        <i class="bi bi-house-door-fill" style="font-size: 4rem; color: #007bff;"></i>
+    </div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong><i class="bi bi-hash"></i> Numéro :</strong> @Model.Numero</li>
+        <li class="list-group-item"><strong><i class="bi bi-house-fill"></i> Type :</strong> @Model.Type</li>
+        <li class="list-group-item"><strong><i class="bi bi-currency-dollar"></i> Prix :</strong> @Model.Prix.ToString("0.00") DT</li>
+        <li class="list-group-item"><strong><i class="bi bi-check-circle-fill"></i> Disponible :</strong> @(Model.Disponible ? "Oui" : "Non")</li>
+    </ul>
+</div>
+
+<div class="text-center mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg mx-2">
+        <i class="bi bi-pencil-square"></i> Modifier
+    </a>
+    <a asp-action="Index" class="btn btn-secondary btn-lg mx-2">
+        <i class="bi bi-arrow-left-circle"></i> Retour
+    </a>
+</div>
+
+<style>
+    /* Animation légère au survol de la carte */
+    .card:hover {
+        transform: translateY(-5px);
+        transition: 0.3s ease;
+        box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    }
+
+    .list-group-item strong i {
+        margin-right: 6px;
+        color: #007bff;
+    }
+</style>

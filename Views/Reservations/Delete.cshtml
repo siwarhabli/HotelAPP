@@ -1,0 +1,22 @@
+@model HotelApp.Models.Reservation
+
+@{
+    ViewData["Title"] = "Supprimer réservation";
+}
+
+<h2 class="text-center mt-4 text-danger">Supprimer la réservation</h2>
+
+<h4>Êtes-vous sûr de vouloir supprimer cette réservation ?</h4>
+
+<div class="card mt-4 shadow p-4">
+    <p><strong>Client :</strong> @Model.Client?.Nom @Model.Client?.Prenom</p>
+    <p><strong>Chambre :</strong> @Model.Chambre?.Numero (@Model.Chambre?.Type)</p>
+    <p><strong>Date début :</strong> @(Model.DateDebut.HasValue ? Model.DateDebut.Value.ToString("dd/MM/yyyy") : "")</p>
+    <p><strong>Date fin :</strong> @(Model.DateFin.HasValue ? Model.DateFin.Value.ToString("dd/MM/yyyy") : "")</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger mt-3">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Annuler</a>
+</form>

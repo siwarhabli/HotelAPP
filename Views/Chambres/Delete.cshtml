@@ -1,0 +1,23 @@
+@model HotelApp.Models.Chambre
+
+@{
+    ViewData["Title"] = "Supprimer chambre";
+}
+
+<h2 class="text-center mt-4 text-danger">Supprimer la chambre</h2>
+
+<h4>Êtes-vous sûr de vouloir supprimer cette chambre ?</h4>
+
+<div class="card mt-4 shadow p-4">
+    <p><strong>Numéro :</strong> @Model.Numero</p>
+    <p><strong>Type :</strong> @Model.Type</p>
+    <p><strong>Prix :</strong> @Model.Prix.ToString("0.00") DT</p>
+    <p><strong>Disponible :</strong> @(Model.Disponible == true ? "Oui" : "Non")</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger mt-3">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Annuler</a>
+</form>
+
